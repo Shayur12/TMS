@@ -5,3 +5,4 @@ export { default as TrailersList } from './TrailersList';
 export { default as DriversList } from './DriversList';
 export { default as LocationsList } from './LocationsList';
 export { default as TaxRatesList } from './TaxRatesList';
+export { default as UsersList } from './UsersList';

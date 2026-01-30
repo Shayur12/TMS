@@ -52,21 +52,82 @@ export async function seedInitialData() {
     const userCount = await db.users.count();
     if (userCount > 0) {
         console.log('Database already seeded');
+
+        // MIGRATION: Add passwords to existing users if they don't have them
+        const usersWithoutPasswords = await db.users.filter(u => !u.password).toArray();
+        if (usersWithoutPasswords.length > 0) {
+            console.log('Migrating users: adding default passwords...');
+            for (const user of usersWithoutPasswords) {
+                // Set default password based on username or role
+                let defaultPassword = 'password123';
+                if (user.username === 'admin' || user.role === 'admin') {
+                    defaultPassword = 'admin123';
+                } else if (user.username) {
+                    defaultPassword = user.username + '123';
+                }
+                await db.users.update(user.id, { password: defaultPassword });
+                console.log(`Added password to user: ${user.username}`);
+            }
+        }
         return;
     }
 
+
     console.log('Seeding initial data...');
 
-    // Create default admin user
-    await db.users.add({
-        email: 'admin@tms.com',
-        username: 'admin',
-        role: 'admin',
-        firstName: 'System',
-        lastName: 'Administrator',
-        isActive: true,
-        createdAt: new Date().toISOString()
-    });
+    // Create default users with different roles
+    await db.users.bulkAdd([
+        {
+            email: 'admin@tms.com',
+            username: 'admin',
+            password: 'admin123',
+            role: 'admin',
+            firstName: 'System',
+            lastName: 'Administrator',
+            isActive: true,
+            createdAt: new Date().toISOString()
+        },
+        {
+            email: 'manager@tms.com',
+            username: 'manager',
+            password: 'manager123',
+            role: 'manager',
+            firstName: 'John',
+            lastName: 'Manager',
+            isActive: true,
+            createdAt: new Date().toISOString()
+        },
+        {
+            email: 'operator@tms.com',
+            username: 'operator',
+            password: 'operator123',
+            role: 'operator',
+            firstName: 'Jane',
+            lastName: 'Operator',
+            isActive: true,
+            createdAt: new Date().toISOString()
+        },
+        {
+            email: 'accountant@tms.com',
+            username: 'accountant',
+            password: 'accountant123',
+            role: 'accountant',
+            firstName: 'Mike',
+            lastName: 'Finance',
+            isActive: true,
+            createdAt: new Date().toISOString()
+        },
+        {
+            email: 'viewer@tms.com',
+            username: 'viewer',
+            password: 'viewer123',
+            role: 'viewer',
+            firstName: 'Sarah',
+            lastName: 'Read',
+            isActive: true,
+            createdAt: new Date().toISOString()
+        }
+    ]);
 
     // Create Chart of Accounts
     const glAccounts = [

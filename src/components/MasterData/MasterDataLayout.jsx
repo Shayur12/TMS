@@ -59,6 +59,14 @@ const Icons = {
             <line x1="9" y1="14" x2="15" y2="14"></line>
             <line x1="9" y1="18" x2="12" y2="18"></line>
         </svg>
+    ),
+    Users: () => (
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="23" y1="11" x2="17" y2="11"></line>
+        </svg>
     )
 };
 
@@ -110,6 +118,12 @@ const categories = [
         label: 'GL Accounts',
         icon: Icons.GLAccounts,
         description: 'Chart of accounts'
+    },
+    {
+        path: '/master-data/users',
+        label: 'Users',
+        icon: Icons.Users,
+        description: 'System users and roles'
     }
 ];
 
