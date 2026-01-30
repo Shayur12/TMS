@@ -1,11 +1,11 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useAuth, ROLE_LABELS } from '../../context/AuthContext';
-import SettingsModal from '../Common/SettingsModal';
 
 export default function Header({ onMenuClick }) {
+    const navigate = useNavigate();
     const { user, logout } = useAuth();
     const [showDropdown, setShowDropdown] = useState(false);
-    const [showSettings, setShowSettings] = useState(false);
     const dropdownRef = useRef(null);
 
     // Close dropdown when clicking outside
@@ -32,7 +32,7 @@ export default function Header({ onMenuClick }) {
 
     const handleSettings = () => {
         setShowDropdown(false);
-        setShowSettings(true);
+        navigate('/settings');
     };
 
     return (
@@ -298,12 +298,6 @@ export default function Header({ onMenuClick }) {
                     </div>
                 </div>
             </header>
-
-            {/* Settings Modal */}
-            <SettingsModal
-                isOpen={showSettings}
-                onClose={() => setShowSettings(false)}
-            />
 
             <style>{`
                 @keyframes dropdown-appear {

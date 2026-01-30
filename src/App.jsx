@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { db, seedInitialData } from './db/db';
 import { seedTestData } from './db/seedTestData';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { PreferencesProvider } from './context/PreferencesContext';
 import LoadingAnimation from './components/Common/LoadingAnimation';
 import CustomCursor from './components/Common/CustomCursor';
 import LoginPage from './components/Auth/LoginPage';
@@ -29,6 +30,7 @@ import AccountsReceivable from './components/Accounting/AccountsReceivable';
 import PaymentEntry from './components/Accounting/PaymentEntry';
 import ReportDashboard from './components/Reports/ReportDashboard';
 import CustomerList from './components/Customers/CustomerList';
+import SettingsPage from './components/Settings/SettingsPage';
 
 // Master Data
 import {
@@ -58,11 +60,22 @@ function ProtectedRoute({ children }) {
 
 // Main App Content (separated for AuthProvider context access)
 function AppContent() {
-    const { isAuthenticated, isLoading: authLoading } = useAuth();
+    const { isAuthenticated, isLoading: authLoading, logout } = useAuth();
     const [isDbReady, setIsDbReady] = useState(false);
     const [error, setError] = useState(null);
     const [showInitialLoading, setShowInitialLoading] = useState(true);
     const [showAppLoading, setShowAppLoading] = useState(false);
+
+    // Listen for auto-logout event from PreferencesContext
+    useEffect(() => {
+        const handleAutoLogout = () => {
+            console.log('Auto-logout triggered due to inactivity');
+            logout();
+        };
+
+        window.addEventListener('auto-logout', handleAutoLogout);
+        return () => window.removeEventListener('auto-logout', handleAutoLogout);
+    }, [logout]);
 
     useEffect(() => {
         async function initializeDatabase() {
@@ -242,6 +255,9 @@ function AppContent() {
                         <Route path="users" element={<UsersList />} />
                     </Route>
 
+                    {/* Settings */}
+                    <Route path="settings" element={<SettingsPage />} />
+
                     {/* Catch all */}
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Route>
@@ -260,7 +276,9 @@ function App() {
     return (
         <BrowserRouter>
             <AuthProvider>
-                <AppContent />
+                <PreferencesProvider>
+                    <AppContent />
+                </PreferencesProvider>
             </AuthProvider>
         </BrowserRouter>
     );

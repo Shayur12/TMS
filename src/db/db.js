@@ -40,7 +40,10 @@ db.version(1).stores({
     vehicles: '++id, registrationNumber, vehicleType, capacity, isActive',
     trailers: '++id, registrationNumber, trailerType, capacity, isActive',
     drivers: '++id, driverCode, firstName, lastName, licenseNumber, phone, isActive',
-    accountingPeriods: '++id, periodName, startDate, endDate, isLocked'
+    accountingPeriods: '++id, periodName, startDate, endDate, isLocked',
+
+    // User preferences
+    userPreferences: '++id, &userId'
 });
 
 // ===================================
